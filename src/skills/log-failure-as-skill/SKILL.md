@@ -5,10 +5,10 @@ quality: Archiving
 ---
 # Turn failures into skills
 **Trigger:** a command errored and a workaround was needed, a step took 2 or more attempts, or the user corrected your approach.
-1. List `~/.claude/skills`. If a skill fits, update it instead of adding a duplicate.
-2. If new, create `~/.claude/skills/<kebab-name>/SKILL.md` with frontmatter `name`, a `description` that says WHEN to use it, and `quality:` (Memory, Planning, Execution, Critique or Archiving).
+1. List `~/.claude/skills`. If a skill fits, draft an updated copy of it instead of adding a duplicate.
+2. Draft in `~/.claude/skill-drafts/<kebab-name>/` (outside `~/.claude/skills/`, so it does not load until the user keeps it at the `work-loop` wrap-up), with a one-line `PENDING.md` saying what it adds or replaces. A new skill is `SKILL.md` with frontmatter `name`, a `description` that says WHEN to use it, and `quality:` (Memory, Planning, Execution, Critique or Archiving).
 3. Body, under 40 lines: the exact error text, what worked (a copy-pasteable command), what not to do, the date seen. Keep helper scripts in the same folder.
 4. Generalise: name the class of problem ("no poppler installed"), not the one file or project.
 5. Never write credentials or private notes into a skill.
-6. Tell the user in one line which skill was added or updated.
+6. Tell the user in one line which draft was written, and let them keep or drop it.
 Only write one when the problem will recur or cost over 10 minutes; a skill nobody needs is noise.

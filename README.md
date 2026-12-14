@@ -1,14 +1,14 @@
 # Rose
 
-Rose is a small kit for Claude Code that makes a coding agent plan before it acts, check its own work, and write down what it learned. It adds no service and no dependency: thirteen skills, three agents, two hooks, one keyword lookup, and a single-file installer that you can undo.
+Rose is a small kit for Claude Code that makes a coding agent plan before it acts, check its own work, and write down what it learned. It adds no service and no dependency: thirteen skills, two agents, two hooks, one keyword lookup, and a single-file installer that you can undo.
 
-Status: v0.2, built and tested on one machine. MIT licensed.
+Status: v0.3, built and tested on one machine. MIT licensed.
 
 ## What you get
 
 | Piece | What it does |
 |---|---|
-| `quality-loop` skill | Picks a lane (quick, standard, heavy) and runs Plan, Execute, Critique, Archive, Learn. A plan is an outcome, one check, boundaries and a stop condition. |
+| `work-loop` skill | The loop every task runs, small ones included: name the mode (study, ideate, code, make) and the size, then understand, look, act, prove and report. Code and make add a build page (written plan, surgical changes, a proof table per kind of output); multi-part builds add a workers page (plan file, per-task briefs and checks, stop rules, measured subagent costs). Ends with a wrap-up that turns the session's logged failures into skill drafts you keep or drop. |
 | `replan-on-failure` skill | Stop, probe once, rewrite only the remaining steps, at most 2 replans. |
 | `score-against-plan` skill | Run the plan's own checks, score them, scan for known failure modes. |
 | `selftest-mutation-check` skill | Prove a new test can fail before trusting it. |
@@ -39,9 +39,16 @@ Customise the guard in `~/.claude/quality-loop/config.json`: `{"messages": {"git
 
 ## Tests
 
-`python3 tests/test_kit.py` rebuilds the installer and runs 9 tests in throwaway `HOME` directories, under the system Python 3.9 as well when present: install, check, uninstall leaves the tree identical; existing files restored byte for byte; idempotent second install; dry run writes nothing; invalid settings aborts; user edits survive uninstall; hook behaviour on 12 shell commands and 6 non-task prompts plus malformed input; a secret-pattern scan of the repo and of the embedded payload. Set `QL_DENYLIST=/path/to/file` (outside the repo) to also scan for personal strings.
+`python3 tests/test_kit.py` rebuilds the installer and runs 10 tests in throwaway `HOME` directories, under the system Python 3.9 as well when present: install, check, uninstall leaves the tree identical; existing files restored byte for byte; idempotent second install; dry run writes nothing; invalid settings aborts; user edits survive uninstall; hook behaviour on 12 shell commands and 6 non-task prompts plus malformed input; a secret-pattern scan of the repo and of the embedded payload. Set `QL_DENYLIST=/path/to/file` (outside the repo) to also scan for personal strings.
 
-## What is new in v0.2
+## What is new in v0.3
+- `work-loop` replaces `quality-loop` as the entry skill. It is the loop the author now runs daily, generalised: it names no private tools, paths or plugins, and points at the kit's own skills at each step.
+- Every task, small ones included, goes through it; size decides how much ceremony, never whether the proof happens. Four modes (study, ideate, code, make) instead of lanes.
+- `BUILD.md` (plan, do, prove table) and `WORKERS.md` (orchestrating subagents within a budget, stop rules, costs measured on the author's setup) load only when the work needs them, to keep the always-on part short.
+- Skills from failures: failures are logged per machine in `~/.claude/failures/`, and `log-failure-as-skill` now drafts into `~/.claude/skill-drafts/` (which never loads) for you to keep or drop at wrap-up, instead of writing live skills on its own.
+- The prompt hook and the CLAUDE.md block point at `work-loop`. Installer, hooks, toolbelt and tests are unchanged apart from that.
+
+## What was new in v0.2
 - `plan-any-task` skill and `skill-fitter` agent (above).
 - The prompt hook now injects the toolbelt shortlist itself. v0.1 only told the agent to run the lookup, and the author measured the agent following that reminder on 1 of 102 task prompts. The rate with the shortlist injected has not been measured yet.
 - Not included: the author's larger skill-catalogue graph and its aisle-by-aisle walker; they depend on a personal catalogue build. The kit's toolbelt does the lookup instead.
@@ -50,13 +57,13 @@ Customise the guard in `~/.claude/quality-loop/config.json`: `{"messages": {"git
 
 These numbers come from the author's own setup, which is larger than this kit. They show the approach is measurable, not that it will work for you.
 
-- Without any hook, the agent used the quality-loop skill or a task list on 1 of 102 task prompts over 72 hours (0.98%). That is why the reminder hook exists. The rate after the hook has not been measured yet; do not assume it is high.
+- Without any hook, the agent used the v0.1 loop skill (`quality-loop`) or a task list on 1 of 102 task prompts over 72 hours (0.98%). That is why the reminder hook exists. The rate after the hook has not been measured yet; do not assume it is high.
 - The prompt classifier, checked against 1,474 historical prompts labelled by "the agent made 3 or more tool calls": it fired on 58% of those, and on about 46% of all prompts. It is a blunt reminder, not a router.
 - Skill retrieval on 40 hand-written queries over about 750 skills: BM25 alone put the right skill in the top 3 for 65%; adding local embeddings reached 78%. **This kit ships BM25 only.** On a smaller skill set it should do better, but nobody has measured that.
 - A subagent is expensive: a test run of a lookup-only scout agent cost about 109k tokens (56k of that was baseline context before it did anything, 49k was output), which is why `skill-fitter` is gated to plans with gaps and told to state its cost first.
 - The guard was replayed over 7,780 real shell commands. The simple substring version it replaced fired on many false positives (grep patterns, `docker rm`, `2>/dev/null`); the parser removed them and caught commands like `git -c user.name=x commit` that the old one missed.
 
-Known limits: the lane choice is still the model's judgement; reminders can be ignored; `quality:` tags are guessed from keywords for skills that have none; no Windows testing; hook commands call `python3`.
+Known limits: the mode and size choice is still the model's judgement; reminders can be ignored; `quality:` tags are guessed from keywords for skills that have none; no Windows testing; hook commands call `python3`.
 
 ## Next
 

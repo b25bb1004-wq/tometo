@@ -7,7 +7,7 @@ Rose ships thirteen skills and three agents. The rest of this page points at pub
 | Quality | Ships with Rose | Good public skills for it (plugin:skill) |
 |---|---|---|
 | **Memory**: recall what matters, keep context lean | `handoff-before-clear` | `ecc:unified-memory`, `ecc:context-budget`, `ecc:strategic-compact`, `ecc:save-session`, `token-optimizer:resume-checkpoint` |
-| **Planning**: outcome, one check, boundaries, stop condition | `quality-loop`, `bounded-delegation`, `prior-art-audit`, agent `planning-scout` | `ecc:plan`, `ecc:prp-plan`, `agent-skills:spec`, `agent-skills:planning-and-task-breakdown`, `agent-skills:idea-refine` |
+| **Planning**: outcome, one check, boundaries, stop condition | `work-loop`, `bounded-delegation`, `prior-art-audit`, agent `planning-scout` | `ecc:plan`, `ecc:prp-plan`, `agent-skills:spec`, `agent-skills:planning-and-task-breakdown`, `agent-skills:idea-refine` |
 | **Execution**: follow the plan, stay observable, replan when it breaks | `replan-on-failure` | `agent-skills:incremental-implementation`, `agent-skills:debugging-and-error-recovery`, `vercel:*` for Vercel work |
 | **Critique**: run the plan's own checks, never grade alone | `score-against-plan`, `selftest-mutation-check`, `verify-before-commit-push`, `eval-harness-sanity-check`, `vet-third-party-skill` | `ecc:code-review`, `ecc:verification-loop`, `ecc:security-review`, `ecc:tdd-workflow`, `agent-skills:code-review-and-quality`, `ponytail:ponytail-review`, `andrej-karpathy-skills:karpathy-guidelines` |
 | **Archiving**: notes, docs, lessons, handoff | `log-failure-as-skill`, `archive-before-delete` | `ecc:update-docs`, `agent-skills:documentation-and-adrs`, `ecc:architecture-decision-records` |

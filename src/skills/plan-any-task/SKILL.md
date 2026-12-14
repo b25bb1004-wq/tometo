@@ -13,7 +13,7 @@ Heavy lane only: more than one repo, spends money, publishes or pushes, feeds a 
 |---|---|
 | is it already done or published | `prior-art-audit` |
 | what does the user really want | ask in round 1 below |
-| will the idea survive | try to break it before executing (see `quality-loop`) |
+| will the idea survive | try to break it before executing (see the failure modes in `work-loop`) |
 | long, costly or parallel work | `bounded-delegation` |
 | an outward action (mail, post, push) | `verify-before-commit-push` |
 | files or notes that might be removed | `archive-before-delete` |

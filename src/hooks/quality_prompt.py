@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""UserPromptSubmit hook: one short quality-loop reminder when a prompt starts real work.
+"""UserPromptSubmit hook: one short work-loop reminder when a prompt starts real work.
 
 Reminder only. It never blocks, never raises, and stays silent for factory prompts, slash commands,
 system notices, short chatter and plain questions. On a task prompt it also runs the kit's toolbelt (BM25, local) and
@@ -32,10 +32,10 @@ GO = re.compile(r"\b(?:begin|apply|go ahead|do it|proceed|ship it|keep going|kee
 SKIP_START = ("# Your instructions", "/", "<", "This session is being continued", "Below is a conversation",
               "[Request interrupted", "Caveat:")
 
-MSG_TASK = ("quality-loop: quick (an answer or a one-step edit) means just do it, say nothing. Standard or heavy: state "
-            "the lane in one line, TaskCreate the steps plus an Archive step, name a tool from the shortlist on each step, and end with score-against-plan.")
-MSG_TICK = ("quality-loop, loop tick: the queue is the plan, skip the toolbelt. Do the item, then the Archive step "
-            "(a line in your notes, a lesson if any). Blocked: write one line and stop.")
+MSG_TASK = ("work-loop: small (an answer or a one-step edit) means just do it, say nothing. Larger: name the mode and "
+            "size in one line, TaskCreate the steps, name a tool from the shortlist on each step, prove each step, and end with the wrap-up.")
+MSG_TICK = ("work-loop, loop tick: the queue is the plan, skip the toolbelt. Do the item, prove it, then log any failure "
+            "for the wrap-up (a line in ~/.claude/failures/). Blocked: write one line and stop.")
 
 
 def classify(prompt):

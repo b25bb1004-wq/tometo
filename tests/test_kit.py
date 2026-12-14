@@ -111,7 +111,7 @@ class Kit(unittest.TestCase):
             task = json.dumps({"prompt": "please build the importer and test it end to end"})
             r = run(self.home, os.path.join(kit, "hooks/quality_prompt.py"), py=py, stdin=task)
             self.assertEqual(r.returncode, 0)
-            self.assertIn("quality-loop", json.loads(r.stdout)["hookSpecificOutput"]["additionalContext"])
+            self.assertIn("work-loop", json.loads(r.stdout)["hookSpecificOutput"]["additionalContext"])
             for quiet in ('{"prompt":"what is a gradient?"}', "", "not json", "[]", '{"prompt":null}', '{"prompt":"/clear"}'):
                 r = run(self.home, os.path.join(kit, "hooks/quality_prompt.py"), py=py, stdin=quiet)
                 self.assertEqual((r.returncode, r.stdout), (0, ""), quiet)
