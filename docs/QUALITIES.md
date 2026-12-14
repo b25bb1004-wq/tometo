@@ -1,10 +1,10 @@
 # The five qualities and the skills for each
 
-Rose organises work into five qualities. Every task touches them in this order, and repeats: **Memory** (a service every step calls), **Planning**, **Execution**, **Critique**, **Archiving**. Tag your own skills with `quality: <name>` in the frontmatter and `toolbelt.py` will file them here; skills without the tag are guessed from their words.
+Tometo organises work into five qualities. Every task touches them in this order, and repeats: **Memory** (a service every step calls), **Planning**, **Execution**, **Critique**, **Archiving**. Tag your own skills with `quality: <name>` in the frontmatter and `toolbelt.py` will file them here; skills without the tag are guessed from their words.
 
-Rose ships thirteen skills and three agents. The rest of this page points at public plugins that add more. Nothing from those plugins is copied into this repo: install them from their own repositories.
+Tometo ships thirteen skills and three agents. The rest of this page points at public plugins that add more. Nothing from those plugins is copied into this repo: install them from their own repositories.
 
-| Quality | Ships with Rose | Good public skills for it (plugin:skill) |
+| Quality | Ships with Tometo | Good public skills for it (plugin:skill) |
 |---|---|---|
 | **Memory**: recall what matters, keep context lean | `handoff-before-clear` | `ecc:unified-memory`, `ecc:context-budget`, `ecc:strategic-compact`, `ecc:save-session`, `token-optimizer:resume-checkpoint` |
 | **Planning**: outcome, one check, boundaries, stop condition | `work-loop`, `bounded-delegation`, `prior-art-audit`, agent `planning-scout` | `ecc:plan`, `ecc:prp-plan`, `agent-skills:spec`, `agent-skills:planning-and-task-breakdown`, `agent-skills:idea-refine` |

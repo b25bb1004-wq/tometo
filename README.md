@@ -1,6 +1,6 @@
-# Rose
+# Tometo
 
-Rose is a small kit for Claude Code that makes a coding agent plan before it acts, check its own work, and write down what it learned. It adds no service and no dependency: thirteen skills, two agents, two hooks, one keyword lookup, and a single-file installer that you can undo.
+Tometo is a small kit for Claude Code that makes a coding agent plan before it acts, check its own work, and write down what it learned. It adds no service and no dependency: thirteen skills, two agents, two hooks, one keyword lookup, and a single-file installer that you can undo.
 
 Status: v0.3, built and tested on one machine. MIT licensed.
 

@@ -8,7 +8,7 @@ Heavy lane only: more than one repo, spends money, publishes or pushes, feeds a 
 
 ## Phase 0. Choose the planning tools first
 1. Read the task once. Write one line: what kind of job this is and what is unknown (already done or published? stale knowledge? who reads it? what is reversible? money, long jobs, outward actions? must it look right?).
-2. Pick planning tools for the unknown, not for the label. Run `python3 -I ~/.claude/quality-loop/toolbelt.py "<job in words>"` and use this table for what Rose ships:
+2. Pick planning tools for the unknown, not for the label. Run `python3 -I ~/.claude/quality-loop/toolbelt.py "<job in words>"` and use this table for what Tometo ships:
 | Unknown | Tool |
 |---|---|
 | is it already done or published | `prior-art-audit` |
